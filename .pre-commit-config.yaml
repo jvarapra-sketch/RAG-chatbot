@@ -1,0 +1,27 @@
+repos:
+  # Ruff Linting & Formatting
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.15.18
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  # MyPy Type Checking
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.10.0
+    hooks:
+      - id: mypy
+        entry: mypy .
+        language: system
+        pass_filenames: false
+
+  # PyTest Unit Tests
+  - repo: local
+    hooks:
+      - id: pytest
+        name: pytest
+        entry: pytest -v
+        language: system
+        pass_filenames: false
+        always_run: true
